@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "S_n(x)=\\sum_{j\\in\\mathbb{Z}}x^j(1-x^j)^{n+j}",
+      "id": "bilateral-laurent-series",
+      "lean_fragment": "∑ᶠ j : ℤ,\n    let xj : LaurentSeries ℚ := HahnSeries.single j 1\n    (xj * (1 - xj) ^ ((n : ℤ) + j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n,k)=[x^{-k}]S_n(x)",
+      "id": "signed-row-coefficient",
+      "lean_fragment": "(xj * (1 - xj) ^ ((n : ℤ) + j)).coeff (-(k : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n,2)=-(n-2)\\qquad\\text{for every integer }n\\ge 2.",
+      "id": "comment-c3",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → hannaA391810Entry n 2 = -((n : ℚ) - 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e205f7d7778c8ff67f9f82c90c4c09d3f031846e",
+  "reading": {
+    "en": {
+      "contribution": "For each n ≥ 2, the coefficient of x⁻² is −(n − 2). The formal Laurent interpretation includes the zero coefficient at n = 2 beyond the end of the printed row.",
+      "credit": "Paul D. Hanna added (C.3) in OEIS A391810 revision 2 on December 21, 2025. Revision 39 preserves the statement. Haobo Ma and Wenlin Zhang give a written proof in v4, Corollary 2. The TrureTuring declaration HannaLaurentDivisorFormula.divisor_formula proves the same assertion in its fourth conjunct.",
+      "motivation": "Hanna’s irregular triangle records the signed nonpositive coefficients of a bilateral Laurent series. Comment (C.3) asks for a formula for one column.",
+      "statement": "For each positive integer $n$ and each nonnegative integer $k$, define $T(n,k)$ by formal Laurent expansion at $x=0$.\n\n$$\nS_n(x)=\\sum_{j\\in\\mathbb{Z}}x^j(1-x^j)^{n+j},\\qquad\nT(n,k)=[x^{-k}]S_n(x)\\quad (n\\ge 1,\\ k\\ge 0).\n$$\n\nPaul D. Hanna conjectured the following formula.\n\n$$\nT(n,2)=-(n-2)\\qquad\\text{for every integer }n\\ge 2.\n$$",
+      "title": "Hanna’s OEIS A391810 Conjecture (C.3) on the coefficient of x⁻²"
+    },
+    "zh": {
+      "contribution": "对于每个 n ≥ 2，x⁻² 的系数等于 −(n − 2)。在 n = 2 时，该零系数位于印出的行范围之外，仍由 Laurent 展开定义。",
+      "credit": "Paul D. Hanna 于 2025 年 12 月 21 日在 OEIS A391810 第 2 版加入 (C.3)，第 39 版保留该命题。Haobo Ma 与 Wenlin Zhang 在第 4 版推论 2 中给出书面证明。TrureTuring 的 HannaLaurentDivisorFormula.divisor_formula 第四个合取项形式化证明了同一命题。",
+      "motivation": "Hanna 的不规则三角形由双边 Laurent 级数的非正幂带符号系数组成。评注 (C.3) 给出了其中一列的猜想公式。",
+      "statement": "对每个正整数 $n$ 和每个非负整数 $k$，在 $x=0$ 处作形式 Laurent 展开，定义行系数 $T(n,k)$。\n\n$$\nS_n(x)=\\sum_{j\\in\\mathbb{Z}}x^j(1-x^j)^{n+j},\\qquad\nT(n,k)=[x^{-k}]S_n(x)\\quad (n\\ge 1,\\ k\\ge 0).\n$$\n\nPaul D. Hanna 猜想下列公式对所有 $n\\ge 2$ 成立。\n\n$$\nT(n,2)=-(n-2)\\qquad (n\\ge 2).\n$$",
+      "title": "Hanna 的 OEIS A391810 猜想 (C.3) 中的 x⁻² 系数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-091449-243B-oeis-a391810-comment-c3",
+  "review_scope": {
+    "boundary_cases": "The j = 0 summand vanishes for n > 0. At n = 2 the printed row ends at k = 1, so (C.3) evaluates the vanishing coefficient beyond the row.",
+    "correspondence": {
+      "conclusion": "T(n,2) = −(n − 2) for every n in the stated range.",
+      "correspondence": "Lean writes xʲ as HahnSeries.single j 1, uses integer powers with exponent (n : ℤ) + j, and computes the coefficient of the sum via finsum over ℤ. The target has the original guard, column and signed equality.",
+      "definitions": "Expand the bilateral Laurent sum at zero in ℚ((x)). Define T(n,k) by the coefficient of x⁻ᵏ for n ≥ 1 and k ≥ 0.",
+      "hypotheses": "The source coefficient formula ranges over all integers n ≥ 2.",
+      "reviewer": "site-review-ojEQq1YZMBjSu46JnVmrzF3xXLEUq7J9SQF_GVjAq0E",
+      "scope": "The target contains the full text of (C.3). The other column formulas, the whole-row moments and the two clauses of (C.11) have distinct conclusions.",
+      "source_statement": "OEIS A391810 revision 39, COMMENT (C.3), read with NAME, the inclusive row-bound COMMENT and FORMULA (1). The revision 2 edit identifies the original proposer."
+    },
+    "dependencies": "The original coefficient convention is FORMULA (1). Ma and Zhang v4 Lemma 1 and Corollaries 1–2 give the coefficient bridge and the two divisor contributions. The proof adapter uses the fixed TrureTuring revision 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "domains": "Natural row and column indices, integer Laurent exponents and summation indices, rational Laurent coefficients with integer values at the row positions.",
+    "nonvacuity": "All n ≥ 2 are admissible. Finiteness of contributing summands follows from the summand orders and the n = 2 coefficient is well-defined.",
+    "preparer": "site-publication-e205f7d7778c8ff67f9f82c90c4c09d3f031846e",
+    "reviewer": "site-review-ojEQq1YZMBjSu46JnVmrzF3xXLEUq7J9SQF_GVjAq0E",
+    "source_sha256": "d5055611b59d3f57b6945446ba8466e0f3be64ba4ac8bf96b5ba3653f2032927",
+    "target_digest": "60609c5c539ae35734999b0e63e430673b42b8e3dfe77e4d7dbe1a0f7e34054a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A391810, revision 39 (February 3, 2026), COMMENTS (C.3), “(C.3) T(n,2) = -(n-2) for n >= 2.” NAME and FORMULA (1) give the coefficient definition. The preceding COMMENTS give the inclusive row bound. AUTHOR credits Paul D. Hanna.",
+    "path": "README.md",
+    "prior_credit": "Haobo Ma and Wenlin Zhang prove (C.3) over its full range in Corollary 2 of their version 4 note (DOI 10.5281/zenodo.23885969). The fourth conjunct of TrureTuring’s HannaLaurentDivisorFormula.divisor_formula proves the same assertion at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "revision": "e205f7d7778c8ff67f9f82c90c4c09d3f031846e",
+    "sha256": "d5055611b59d3f57b6945446ba8466e0f3be64ba4ac8bf96b5ba3653f2032927"
+  },
+  "source_digest": "d5055611b59d3f57b6945446ba8466e0f3be64ba4ac8bf96b5ba3653f2032927",
+  "sources": {
+    "README.md": {
+      "sha256": "d5055611b59d3f57b6945446ba8466e0f3be64ba4ac8bf96b5ba3653f2032927"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.LaurentSeries\nimport Mathlib.RingTheory.HahnSeries.Summable\n\n/-- For `n ≥ 1`, the coefficient of `x^(-k)` in Hanna's bilateral Laurent sum.\nThe sum is taken coefficientwise over all integer indices. -/\nnoncomputable def hannaA391810Entry (n k : ℕ) : ℚ :=\n  ∑ᶠ j : ℤ,\n    let xj : LaurentSeries ℚ := HahnSeries.single j 1\n    (xj * (1 - xj) ^ ((n : ℤ) + j)).coeff (-(k : ℤ))\n\n/-- OEIS A391810, COMMENT (C.3). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n → hannaA391810Entry n 2 = -((n : ℚ) - 2)\n",
+    "state": "preparing",
+    "target_digest": "60609c5c539ae35734999b0e63e430673b42b8e3dfe77e4d7dbe1a0f7e34054a"
+  },
+  "target_id": "proposition"
+}

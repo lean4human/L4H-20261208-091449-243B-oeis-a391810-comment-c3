@@ -24,6 +24,30 @@
           "value": "该公式确定了从第 2 行起每一行的 Laurent 展开中指数为 −2 的系数。"
         }
       },
+      "review": {
+        "boundary_cases": "The j = 0 summand vanishes for n > 0. At n = 2 the printed row ends at k = 1, so (C.3) evaluates the vanishing coefficient beyond the row.",
+        "correspondence": {
+          "conclusion": "T(n,2) = −(n − 2) for every n in the stated range.",
+          "correspondence": "Lean writes xʲ as HahnSeries.single j 1, uses integer powers with exponent (n : ℤ) + j, and computes the coefficient of the sum via finsum over ℤ. The target has the original guard, column and signed equality.",
+          "definitions": "Expand the bilateral Laurent sum at zero in ℚ((x)). Define T(n,k) by the coefficient of x⁻ᵏ for n ≥ 1 and k ≥ 0.",
+          "hypotheses": "The source coefficient formula ranges over all integers n ≥ 2.",
+          "reviewer": "site-review-ojEQq1YZMBjSu46JnVmrzF3xXLEUq7J9SQF_GVjAq0E",
+          "scope": "The target contains the full text of (C.3). The other column formulas, the whole-row moments and the two clauses of (C.11) have distinct conclusions.",
+          "source_statement": "OEIS A391810 revision 39, COMMENT (C.3), read with NAME, the inclusive row-bound COMMENT and FORMULA (1). The revision 2 edit identifies the original proposer."
+        },
+        "dependencies": "The original coefficient convention is FORMULA (1). Ma and Zhang v4 Lemma 1 and Corollaries 1–2 give the coefficient bridge and the two divisor contributions. The proof adapter uses the fixed TrureTuring revision 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "domains": "Natural row and column indices, integer Laurent exponents and summation indices, rational Laurent coefficients with integer values at the row positions.",
+        "evidence": {
+          "audit_sha256": "d9df6fda8d756c7e89cc16f16ab76486fd6992e8d50e647c011ec53743616694",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7d85360f581c37d9dabbc26e02a2551c1c8295d3b0d7a77b6a73ff67614e3096"
+        },
+        "nonvacuity": "All n ≥ 2 are admissible. Finiteness of contributing summands follows from the summand orders and the n = 2 coefficient is well-defined.",
+        "preparer": "site-publication-e205f7d7778c8ff67f9f82c90c4c09d3f031846e",
+        "reviewer": "site-review-ojEQq1YZMBjSu46JnVmrzF3xXLEUq7J9SQF_GVjAq0E",
+        "source_sha256": "d5055611b59d3f57b6945446ba8466e0f3be64ba4ac8bf96b5ba3653f2032927",
+        "target_digest": "60609c5c539ae35734999b0e63e430673b42b8e3dfe77e4d7dbe1a0f7e34054a"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "e205f7d7778c8ff67f9f82c90c4c09d3f031846e",
         "sha256": "d5055611b59d3f57b6945446ba8466e0f3be64ba4ac8bf96b5ba3653f2032927"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "60609c5c539ae35734999b0e63e430673b42b8e3dfe77e4d7dbe1a0f7e34054a"
     }
   }
