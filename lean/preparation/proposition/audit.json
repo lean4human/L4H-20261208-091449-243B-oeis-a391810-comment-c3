@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At j = 0 the summand is zero since n > 0. For j = −h with h > n, the exponent is negative and the Laurent-field inverse is used.",
+      "clause": "bilateral-laurent-series",
+      "conclusion": "The coefficientwise sum has the summands of Formula (1) and uses the same expansion convention.",
+      "definitions": "HahnSeries.single j 1 represents xʲ in the rational Laurent field. The exponent (n : ℤ) + j selects integer powers.",
+      "dependencies": "Mathlib LaurentSeries, integer powers, HahnSeries.SummableFamily and its coeff_hsum lemma. The pinned upstream family supplies the support and finiteness arguments.",
+      "hypotheses": "The source uses formal expansion at x = 0, with n ≥ 1 for the row construction.",
+      "nonvacuity": "For j > 0 the least exponent is j. For j = −h with h > 0 it is h(h − n − 1). These orders bound the support below and give finitely many contributing indices for each coefficient.",
+      "quantifiers": "The row index n is positive and the summation index j ranges over every integer.",
+      "scope_and_credit": "OEIS A391810 revision 39, NAME and FORMULA (1), attributed to Paul D. Hanna. Ma and Zhang v4 Lemma 1 verifies the coefficientwise construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The printed row includes both 0 and floor((n + 1)/2)². At n = 2 it ends at k = 1, and the x⁻² coefficient is zero.",
+      "clause": "signed-row-coefficient",
+      "conclusion": "The Lean helper matches T(n,k), including its value as a coefficient for k beyond the printed row.",
+      "definitions": "The signed row entry is the coefficient of x raised to −k. The helper takes that coefficient term by term in ℚ and sums the finite set of nonzero terms.",
+      "dependencies": "Ma and Zhang v4 Lemma 1 and the pinned upstream series_coefficient and row_degree identify the integer coefficients and the bound.",
+      "hypotheses": "For n ≥ 1 the Laurent family is summable and every nonpositive coefficient belongs to the image of ℤ in ℚ.",
+      "nonvacuity": "The printed row is finite for each positive n and the formula for the coefficient is well-defined for every k ≥ 0.",
+      "quantifiers": "Each k is a natural number, including zero. The exponent is obtained by casting k to ℤ before negation.",
+      "scope_and_credit": "The coefficient definition and inclusive bound are from Hanna’s FORMULA (1) and COMMENTS in revision 39.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal statement includes n = 2, where the right side and the x⁻² coefficient both equal zero.",
+      "clause": "comment-c3",
+      "conclusion": "The x⁻² coefficient equals −(n − 2) throughout that range.",
+      "definitions": "The right side negates the rational difference (n : ℚ) − 2. The left side is the coefficient of x⁻².",
+      "dependencies": "The fourth conjunct of the pinned HannaLaurentDivisorFormula.divisor_formula gives the equality. Ma and Zhang v4 Corollary 2 obtains it from the divisor contributions −binom(n − 1, 1) and 1.",
+      "hypotheses": "The sole range condition on n is 2 ≤ n.",
+      "nonvacuity": "The quantified range starts at n = 2. For instance, the next row index n = 3 gives coefficient −1.",
+      "quantifiers": "Every integer n ≥ 2 is represented by exactly one natural number satisfying the Lean guard. The column is fixed at 2.",
+      "scope_and_credit": "Paul D. Hanna added COMMENT (C.3) on December 21, 2025 in OEIS revision 2. Revision 39 preserves it. The neighboring coefficient clauses and the row-moment formulas ask distinct questions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7d85360f581c37d9dabbc26e02a2551c1c8295d3b0d7a77b6a73ff67614e3096",
+  "repository": "lean4human/L4H-20261208-091449-243B-oeis-a391810-comment-c3",
+  "reviewer_operation": "site-review-ojEQq1YZMBjSu46JnVmrzF3xXLEUq7J9SQF_GVjAq0E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The revision-39 archive labels (C.3) conjectural and matches the revision-2 insertion attributed to Paul D. Hanna. The frozen manuscript, bilingual fields and the registered Lean file all use the bilateral sum from FORMULA (1), the x⁻² coefficient and the entire guard n ≥ 2. The printed range is inclusive and ends at k = 1 for n = 2. Both Lemma 1 of the fixed v4 note and the pinned Lean coefficient and degree theorems justify the zero value there. Corollary 2 gives the later written proof, and the fourth conjunct of the pinned divisor formula covers all eligible n over the original Laurent series. The fixed Lean adapter compiles against the frozen target.",
+  "source_digest": "d5055611b59d3f57b6945446ba8466e0f3be64ba4ac8bf96b5ba3653f2032927",
+  "target_id": "proposition"
+}
