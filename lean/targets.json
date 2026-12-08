@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-091449-243B-oeis-a391810-comment-c3",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$ and each nonnegative integer $k$, define $T(n,k)$ by formal Laurent expansion at $x=0$.\n\n$$\nS_n(x)=\\sum_{j\\in\\mathbb{Z}}x^j(1-x^j)^{n+j},\\qquad\nT(n,k)=[x^{-k}]S_n(x)\\quad (n\\ge 1,\\ k\\ge 0).\n$$\n\nPaul D. Hanna conjectured the following formula.\n\n$$\nT(n,2)=-(n-2)\\qquad\\text{for every integer }n\\ge 2.\n$$",
+          "title": "Hanna’s OEIS A391810 Conjecture (C.3) on the coefficient of x⁻²",
+          "value": "The formula determines the coefficient at exponent −2 in every row with index at least two."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$ 和每个非负整数 $k$，在 $x=0$ 处作形式 Laurent 展开，定义行系数 $T(n,k)$。\n\n$$\nS_n(x)=\\sum_{j\\in\\mathbb{Z}}x^j(1-x^j)^{n+j},\\qquad\nT(n,k)=[x^{-k}]S_n(x)\\quad (n\\ge 1,\\ k\\ge 0).\n$$\n\nPaul D. Hanna 猜想下列公式对所有 $n\\ge 2$ 成立。\n\n$$\nT(n,2)=-(n-2)\\qquad (n\\ge 2).\n$$",
+          "title": "Hanna 的 OEIS A391810 猜想 (C.3) 中的 x⁻² 系数",
+          "value": "该公式确定了从第 2 行起每一行的 Laurent 展开中指数为 −2 的系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A391810, revision 39 (February 3, 2026), COMMENTS (C.3), “(C.3) T(n,2) = -(n-2) for n >= 2.” NAME and FORMULA (1) give the coefficient definition. The preceding COMMENTS give the inclusive row bound. AUTHOR credits Paul D. Hanna.",
+        "path": "README.md",
+        "prior_credit": "Haobo Ma and Wenlin Zhang prove (C.3) over its full range in Corollary 2 of their version 4 note (DOI 10.5281/zenodo.23885969). The fourth conjunct of TrureTuring’s HannaLaurentDivisorFormula.divisor_formula proves the same assertion at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "revision": "e205f7d7778c8ff67f9f82c90c4c09d3f031846e",
+        "sha256": "d5055611b59d3f57b6945446ba8466e0f3be64ba4ac8bf96b5ba3653f2032927"
+      },
+      "state": "preparing",
+      "target_digest": "60609c5c539ae35734999b0e63e430673b42b8e3dfe77e4d7dbe1a0f7e34054a"
+    }
+  }
 }
